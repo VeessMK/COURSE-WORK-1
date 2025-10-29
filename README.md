@@ -1,22 +1,39 @@
-# Мой проект.
-Создан для практики в использовании [GitHub](https://github.com/) и [Python](https://www.python.org/downloads/)
+# Проект для анализа банковских транзакций
 
 ## Описание:
-Виджет.
-Бэкенд функции:
-- 
+Приложение для анализа транзакций, импортируемых из Excel-файла,
+генерирации JSON-данных для веб-страниц, формирования отчетов.
+
+_Бэкенд функции:_
+
+_Анализ банковских карт:_ Просмотр общей суммы расходов и кэшбэка по картам
+Топ транзакций: 5 самых крупных операций
+
+_Курсы валют:_ Актуальные курсы USD и EUR к RUB
+
+_Цены акций:_ Стоимость акций компаний из S&P500
+
+_Поиск операций:_ Поиск по категориям и описаниям
+Excel отчёты: Генерация отчётов по категориям в формате Excel
+
 ## Тестирование:
-Покрытие тестов:
+Покрытие тестов: 81%
+
+Для запуска тестов
+
+нужно вызвать в терминале команду = pytest --cov-report term-missing --
+
 
 ### Требования:
 Для установки и запуска проекта, необходимы:
 - [Python](https://www.python.org/downloads/) v3.10+.
 - Poetry 0.1.0.
 - ### Зависимости:
-- poetry add openpyxl
-- poetry add pandas
-- poetry add pytest
-- poetry add python-dotenv
-- poetry add flake8
-- poetry add isort
+- -  poetry add python-dotenv
+- - poetry add pandas
+- - poetry add openpyxl
+- - poetry add pytest
+- - poetry add pytest-cov
 - poetry add black
+- poetry add flake8
+- poetry add isort 
