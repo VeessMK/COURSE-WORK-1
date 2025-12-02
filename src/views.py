@@ -9,6 +9,8 @@ import requests
 from dotenv import load_dotenv
 from pandas import unique
 
+from src.reports import spending_by_category
+from src.services import simple_search
 from src.utils import load_data
 
 ABSPATH_TO_LOG = os.path.join(os.path.dirname(__file__), "..", "logs", str(__name__) + ".log")
@@ -142,3 +144,28 @@ def get_stock_prices() -> str | list[Any]:
     except Exception as e:
         logger.error(f"Ошибка в get_stock_prices: {e}")
         return []
+
+
+def main():
+    """Основная функция для формирования финансового отчета"""
+    try:
+        # Собираем все данные для отчета
+        RESULT.append(
+            {
+                "greetings": time_greetings(),  # Приветствие по времени суток
+                "cards": get_card_data(),  # Информация по картам и тратам
+                "top_transactions": get_top_transactions(),  # Крупнейшие операции
+                "currency_rates": get_currency_rates(),  # Актуальные курсы валют
+                "stock_prices": get_stock_prices(),  # Цены акций
+            }
+        )
+
+        # Выводим собранный отчет
+        print(json.dumps(RESULT, indent=2, ensure_ascii=False))
+
+        # Демонстрация поиска и анализа расходов
+        print(json.dumps(simple_search("Колхоз"), indent=2, ensure_ascii=False))
+        print(spending_by_category("Супермаркеты", date="08.11.2021"))
+
+    except Exception as e:
+        print(f"Ошибка в main: {e}")

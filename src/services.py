@@ -1,4 +1,4 @@
-from src.views import load_data
+from src.utils import load_data
 
 df = load_data()
 

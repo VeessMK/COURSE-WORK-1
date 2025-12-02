@@ -5,7 +5,7 @@ from typing import Any, Optional
 
 import pandas as pd
 
-from src.views import load_data
+from src.utils import load_data
 
 
 def spending_by_category(

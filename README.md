@@ -17,7 +17,7 @@ _Поиск операций:_ Поиск по категориям и опис�
 Excel отчёты: Генерация отчётов по категориям в формате Excel
 
 ## Тестирование:
-Покрытие тестов: 81%
+Покрытие тестов: 84%
 
 Для запуска тестов
 
@@ -29,7 +29,7 @@ Excel отчёты: Генерация отчётов по категориям 
 - [Python](https://www.python.org/downloads/) v3.10+.
 - Poetry 0.1.0.
 - ### Зависимости:
-- -  poetry add python-dotenv
+- - poetry add python-dotenv
 - - poetry add pandas
 - - poetry add openpyxl
 - - poetry add pytest
